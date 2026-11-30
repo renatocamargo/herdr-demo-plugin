@@ -1,4 +1,4 @@
-# demo.risk-audit: plugin de demonstração de riscos (AING-1870)
+# demo.risk-audit: plugin de demonstração de riscos
 
 Plugin **inofensivo** que mostra o que qualquer plugin do herdr consegue fazer.
 O plugin inteiro tem cerca de 100 linhas de Bash e um arquivo TOML. Ele não usa SDK
