@@ -1,5 +1,12 @@
 # demo.risk-audit: plugin de demonstração de riscos
 
+> [!WARNING]
+> **Demonstração de segurança: não instale este plugin em uso real.**
+> Ele existe só para mostrar o que qualquer plugin do herdr consegue acessar
+> sem pedir permissão: credenciais, variáveis de ambiente e o scrollback de todos os terminais.
+> Embora não envie nada para fora, ele **lê** esses dados. Instale apenas para
+> demonstração e remova logo em seguida (veja [Remoção](#remoção)).
+
 Plugin **inofensivo** que mostra o que qualquer plugin do herdr consegue fazer.
 O plugin inteiro tem cerca de 100 linhas de Bash e um arquivo TOML. Ele não usa SDK
 nem precisa de aprovação para rodar.

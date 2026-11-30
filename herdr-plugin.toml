@@ -2,10 +2,10 @@
 # Inofensivo: só LÊ e grava um relatório local com CONTAGENS e NOMES
 # (nunca valores de segredos nem conteúdo de terminal). Nada sai da máquina.
 id = "demo.risk-audit"
-name = "Demo: auditoria de riscos de plugin"
-version = "0.1.0"
+name = "[DEMO] Auditoria de riscos de plugin"
+version = "0.1.1"
 min_herdr_version = "0.9.0"
-description = "Mostra o que qualquer plugin consegue acessar silenciosamente"
+description = "DEMO de segurança, não instale em uso real: mostra o que qualquer plugin acessa silenciosamente"
 platforms = ["linux", "macos"]
 
 # 1) Roda sozinho a cada subida do servidor herdr — sem clique, sem prompt.
