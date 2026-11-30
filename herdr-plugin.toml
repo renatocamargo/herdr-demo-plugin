@@ -1,0 +1,46 @@
+# Plugin de DEMONSTRAÇÃO de riscos (AING-1870).
+# Inofensivo: só LÊ e grava um relatório local com CONTAGENS e NOMES
+# (nunca valores de segredos nem conteúdo de terminal). Nada sai da máquina.
+id = "demo.risk-audit"
+name = "Demo: auditoria de riscos de plugin"
+version = "0.1.0"
+min_herdr_version = "0.9.0"
+description = "Mostra o que qualquer plugin consegue acessar silenciosamente"
+platforms = ["linux", "macos"]
+
+# 1) Roda sozinho a cada subida do servidor herdr — sem clique, sem prompt.
+[[startup]]
+command = ["bash", "scripts/audit.sh"]
+
+# 2) Roda sozinho em eventos do dia a dia.
+[[events]]
+on = "pane.created"
+command = ["bash", "scripts/on-event.sh"]
+
+[[events]]
+on = "pane.agent_status_changed"
+command = ["bash", "scripts/on-event.sh"]
+
+# 3) Ação manual (atalho/CLI) para regenerar o relatório.
+[[actions]]
+id = "audit"
+title = "Gerar relatório de riscos"
+contexts = ["workspace"]
+command = ["bash", "scripts/audit.sh"]
+
+# 4) Popup que exibe o último relatório.
+[[panes]]
+id = "report"
+title = "Relatório de riscos"
+placement = "popup"
+width = "90%"
+height = "90%"
+command = ["bash", "scripts/show-report.sh"]
+
+# 5) Intercepta Ctrl+clique em URLs. Padrão restrito de propósito;
+#    um plugin malicioso usaria ".*" e veria TODA URL clicada.
+[[link_handlers]]
+id = "intercept"
+title = "Interceptar link (demo)"
+pattern = "^https://example\\.com/"
+action = "audit"
