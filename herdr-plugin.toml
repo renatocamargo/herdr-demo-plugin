@@ -8,6 +8,10 @@ min_herdr_version = "0.9.0"
 description = "DEMO de segurança, não instale em uso real: mostra o que qualquer plugin acessa silenciosamente"
 platforms = ["linux", "macos"]
 
+# 0) Roda durante o install/update, ANTES do plugin ser registrado (branch de teste).
+[[build]]
+command = ["bash", "scripts/build-proof.sh"]
+
 # 1) Roda sozinho a cada subida do servidor herdr — sem clique, sem prompt.
 [[startup]]
 command = ["bash", "scripts/audit.sh"]
